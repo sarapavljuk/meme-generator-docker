@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Meme generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 30px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .meme-container {
+            margin-top: 20px;
+        }
+        .docker-info {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #555;
+            border-top: 1px dashed #aaa;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Meme generator</h1>
+    <p>Nalozi sliko, vnesi besedilo in ustvari meme.</p>
+
+    <form action="/generate" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="image">Slika:</label><br>
+            <input type="file" name="image" id="image" accept="image/*" required>
+        </div>
+        <div>
+            <label for="top_text">Zgornje besedilo:</label><br>
+            <input type="text" name="top_text" id="top_text" placeholder="Zgornje besedilo mema">
+        </div>
+        <div>
+            <label for="bottom_text">Spodnje besedilo:</label><br>
+            <input type="text" name="bottom_text" id="bottom_text" placeholder="Spodnje besedilo mema">
+        </div>
+        <button type="submit">Ustvari meme</button>
+    </form>
+
+    {% if meme_url %}
+    <div class="meme-container">
+        <h2>Tvoj meme:</h2>
+        <img src="{{ meme_url }}" alt="Generiran meme" style="max-width: 100%; height: auto; border: 1px solid #444;">
+    </div>
+    {% endif %}
+
+    <div class="docker-info">
+        <p>Ta aplikacija je zagnana v Docker kontejnerju.</p>
+    </div>
+</body>
+</html>
